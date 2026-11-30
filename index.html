@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивная библиотека алгоритмов: пошаговые визуализации, код и понятные объяснения.">
+  <title>Algo Lab — библиотека алгоритмов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Algo Lab">
+      <svg class="brand-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <path d="M9 8.5 17 14l8-5.5M17 14v11" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="9" cy="8" r="4" fill="currentColor"/>
+        <circle cx="25" cy="8" r="4" fill="currentColor"/>
+        <circle cx="17" cy="26" r="4" fill="currentColor"/>
+        <circle cx="17" cy="14" r="2.5" fill="#0b0e13" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span>algo<span class="brand-dot">.</span>lab</span>
+    </a>
+    <div class="header-center"><span class="status-dot"></span> БИБЛИОТЕКА АЛГОРИТМОВ</div>
+    <a class="header-link" href="#architecture">Архитектура проекта <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow"><span id="algorithm-number">01</span><span id="algorithm-category">ОБХОД ГРАФА</span></div>
+        <h1><span id="intro-title">Иди глубже.</span><br><span id="intro-subtitle" class="intro-subtitle">Понимай больше.</span></h1>
+      </div>
+      <p class="intro-copy" id="intro-description"></p>
+    </section>
+
+    <nav class="algorithm-nav" id="algorithm-nav" aria-label="Выбор алгоритма"></nav>
+
+    <section class="workspace" aria-label="Интерактивный визуализатор">
+      <aside class="control-panel panel">
+        <div class="panel-heading">
+          <span class="heading-index">01</span>
+          <h2>Настройки</h2>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M14 4v6M6 14v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="16" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="17" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+
+        <div id="algorithm-settings"></div>
+
+        <div class="control-section speed-section">
+          <div class="label-row"><label class="control-label" for="speed">СКОРОСТЬ</label><span id="speed-value">1×</span></div>
+          <input type="range" id="speed" min="0.5" max="2" step="0.5" value="1" aria-label="Скорость воспроизведения">
+          <div class="range-labels"><span>Медленно</span><span>Быстро</span></div>
+        </div>
+
+        <button class="reset-button" id="reset-settings">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 7a6 6 0 1 1-.2 5M4.5 3v4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Сбросить настройки
+        </button>
+
+        <div class="complexity-card">
+          <div class="complexity-top"><span>СЛОЖНОСТЬ</span><span class="tiny-tag" id="complexity-tag">DFS</span></div>
+          <div class="complexity-values"><div><small>Время</small><strong id="complexity-time">O(V + E)</strong></div><div><small>Память</small><strong id="complexity-memory">O(V)</strong></div></div>
+        </div>
+      </aside>
+
+      <section class="visual-panel panel">
+        <div class="panel-heading visual-heading">
+          <span class="heading-index">02</span>
+          <h2 id="visual-title">Обход графа</h2>
+          <div class="legend" id="visual-legend"></div>
+        </div>
+
+        <div class="graph-wrap" id="graph-wrap">
+          <div class="visualization-mount" id="visualization-mount"></div>
+          <div class="step-counter"><span id="step-current">0</span><span class="step-divider">/</span><span id="step-total">0</span><small>ШАГ</small></div>
+        </div>
+
+        <div class="state-grid" id="state-grid"></div>
+
+        <div class="action-card" id="action-card" aria-live="polite">
+          <div class="action-icon" id="action-icon"><span>→</span></div>
+          <div><div class="action-kicker" id="action-kicker">ГОТОВО К ЗАПУСКУ</div><p id="action-text"></p></div>
+          <code id="action-code"></code>
+        </div>
+
+        <div class="playback">
+          <div class="timeline-row">
+            <input type="range" id="timeline" min="0" max="1" value="0" aria-label="Шаг алгоритма">
+            <span id="elapsed">00:00</span>
+          </div>
+          <div class="playback-row">
+            <div class="playback-buttons">
+              <button class="icon-button" id="restart" title="В начало (R)" aria-label="В начало"><svg viewBox="0 0 20 20" fill="none"><path d="M5 4v12M15 5l-7 5 7 5V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+              <button class="icon-button" id="previous" title="Предыдущий шаг (←)" aria-label="Предыдущий шаг"><svg viewBox="0 0 20 20" fill="none"><path d="m12 5-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="play-button" id="play"><svg id="play-icon" viewBox="0 0 20 20" fill="none"><path d="m7 4 9 6-9 6V4Z" fill="currentColor"/></svg><span id="play-label">Запустить</span><kbd>Space</kbd></button>
+              <button class="icon-button" id="next" title="Следующий шаг (→)" aria-label="Следующий шаг"><svg viewBox="0 0 20 20" fill="none"><path d="m8 5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <span class="keyboard-hint"><kbd>←</kbd><kbd>→</kbd> для навигации</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="code-panel panel">
+        <div class="panel-heading code-heading">
+          <span class="heading-index">03</span>
+          <h2>Код алгоритма</h2>
+          <button class="copy-button" id="copy-code" title="Скопировать код" aria-label="Скопировать код"><svg viewBox="0 0 20 20" fill="none"><rect x="6" y="6" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M13 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1" stroke="currentColor" stroke-width="1.4"/></svg><span>Копировать</span></button>
+        </div>
+        <div class="code-tabs" id="code-tabs" role="tablist" aria-label="Язык программирования"></div>
+        <div class="code-window">
+          <div class="window-bar"><div><i></i><i></i><i></i></div><span id="file-name">dfs.js</span><span class="window-status">ITERATIVE</span></div>
+          <pre class="code-content" id="code-content" aria-label="Код выбранного алгоритма"></pre>
+        </div>
+        <div class="code-explanation">
+          <span class="explanation-line"></span>
+          <div><span id="code-caption">ИНИЦИАЛИЗАЦИЯ</span><p id="code-description"></p></div>
+        </div>
+        <div class="code-footer"><span class="status-dot"></span><span>Подсветка синхронизирована с визуализацией</span></div>
+      </section>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-title"><span class="eyebrow"><span>02</span> КОРОТКО О ГЛАВНОМ</span><h2 id="about-title">Как работает DFS?</h2></div>
+      <div class="principles" id="principles"></div>
+    </section>
+
+    <section class="architecture-section" id="architecture">
+      <div class="architecture-copy">
+        <span class="eyebrow"><span>03</span> АРХИТЕКТУРА ПРОЕКТА</span>
+        <h2>Новый алгоритм —<br>новая папка.</h2>
+        <p>Интерфейс и движок не зависят от алгоритмов. Скопируйте модуль, опишите шаги и подключите его в реестре — остальное страница соберёт сама.</p>
+        <a href="README.md" target="_blank" rel="noopener">Открыть руководство <span>↗</span></a>
+      </div>
+      <div class="architecture-card">
+        <div class="window-bar"><div><i></i><i></i><i></i></div><span>project-structure</span><span class="window-status">MODULAR</span></div>
+        <pre><span class="tree-muted">js/</span>
+├── <span class="tree-accent">algorithms/</span>
+│   ├── dfs/
+│   ├── bfs/
+│   ├── binary-search/
+│   │   ├── index.js      <span class="tree-comment">// описание и настройки</span>
+│   │   ├── algorithm.js  <span class="tree-comment">// генератор шагов</span>
+│   │   ├── view.js       <span class="tree-comment">// своя визуализация</span>
+│   │   ├── panels.js     <span class="tree-comment">// панели состояния</span>
+│   │   └── code.js       <span class="tree-comment">// примеры кода</span>
+│   └── your-algorithm/
+├── core/
+│   ├── playback-engine.js
+│   ├── settings-panel.js
+│   └── code-renderer.js
+└── visualizations/</pre>
+        <div class="architecture-footer"><span>01 · Скопировать модуль</span><span>02 · Описать шаги</span><span>03 · Добавить в реестр</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>algo.lab</span><span>Алгоритмы становятся понятнее, когда их видно.</span><span>MODULAR · INTERACTIVE · EXTENSIBLE</span></footer>
+  <div class="toast" id="toast" role="status">Код скопирован</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
