@@ -3,6 +3,7 @@ import { PlaybackEngine } from "./playback-engine.js";
 import { CodeRenderer } from "./code-renderer.js";
 import { SettingsPanel } from "./settings-panel.js";
 import { formatElapsed } from "./format.js";
+import { CatalogPage } from "./catalog-page.js";
 
 const languageNames = { javascript: "JavaScript", python: "Python", cpp: "C++" };
 
@@ -18,6 +19,9 @@ export class VisualizerApp {
     this.elements = this.collectElements();
     this.engine = new PlaybackEngine(engine => this.render(engine));
     this.codeRenderer = new CodeRenderer(this.elements.codeContent, this.elements.fileName);
+    this.catalogPage = new CatalogPage({ algorithms: getAlgorithms(), onSelect: id => this.navigate(id) });
+    this.algorithmPage = document.getElementById("algorithm-page");
+    this.headerCatalogLink = document.getElementById("header-catalog-link");
     this.renderAlgorithmNavigation();
     this.bindEvents();
   }
@@ -37,15 +41,56 @@ export class VisualizerApp {
   }
 
   start() {
-    const requested = new URLSearchParams(window.location.search).get("algorithm");
-    const initial = getAlgorithms().some(algorithm => algorithm.id === requested) ? requested : "dfs";
-    this.selectAlgorithm(initial);
+    window.addEventListener("popstate", () => this.route());
+    this.route();
   }
 
-  selectAlgorithm(id) {
+  route() {
+    const requested = new URLSearchParams(window.location.search).get("algorithm");
+    const exists = getAlgorithms().some(algorithm => algorithm.id === requested);
+    if (exists) this.showAlgorithm(requested);
+    else this.showCatalog();
+  }
+
+  navigate(id) {
+    const url = new URL(window.location.href);
+    if (id) url.searchParams.set("algorithm", id);
+    else url.searchParams.delete("algorithm");
+    if (url.href !== window.location.href) history.pushState(null, "", url);
+    this.route();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  showCatalog() {
+    this.closeAlgorithm();
+    document.documentElement.style.removeProperty("--accent");
+    document.documentElement.style.removeProperty("--accent-soft");
+    document.title = "Visualgo — библиотека алгоритмов";
+    this.algorithmPage.hidden = true;
+    this.headerCatalogLink.hidden = true;
+    this.catalogPage.show();
+  }
+
+  showAlgorithm(id) {
+    this.catalogPage.hide();
+    this.algorithmPage.hidden = false;
+    this.headerCatalogLink.hidden = false;
+    if (this.algorithm?.id !== id) this.selectAlgorithm(id);
+  }
+
+  closeAlgorithm() {
     this.engine.stop(false);
     this.view?.dispose?.();
     this.settingsPanel?.dispose?.();
+    this.algorithmStyles?.remove();
+    this.view = null;
+    this.settingsPanel = null;
+    this.algorithmStyles = null;
+    this.algorithm = null;
+  }
+
+  selectAlgorithm(id) {
+    this.closeAlgorithm();
     this.algorithm = getAlgorithm(id);
     this.settings = this.getDefaultSettings();
     this.loadAlgorithmStyles();
@@ -78,7 +123,7 @@ export class VisualizerApp {
     const el = this.elements;
     document.documentElement.style.setProperty("--accent", algorithm.accent);
     document.documentElement.style.setProperty("--accent-soft", algorithm.accentSoft);
-    document.title = `${algorithm.shortName} Lab — ${algorithm.name}`;
+    document.title = `${algorithm.name} — Visualgo`;
     el.algorithmNumber.textContent = algorithm.number;
     el.algorithmCategory.textContent = algorithm.category;
     el.introTitle.textContent = intro.title;
@@ -125,21 +170,37 @@ export class VisualizerApp {
   }
 
   renderAlgorithmNavigation() {
-    getAlgorithms().forEach(algorithm => {
-      const button = document.createElement("button");
-      button.className = "algorithm-nav-item";
-      button.dataset.algorithm = algorithm.id;
-      button.innerHTML = `<span class="nav-algorithm-number">${algorithm.number}</span><span class="nav-algorithm-code">${algorithm.shortName}</span><span class="nav-algorithm-name">${algorithm.name}</span><span class="nav-algorithm-arrow">↗</span>`;
-      button.addEventListener("click", () => this.selectAlgorithm(algorithm.id));
-      this.elements.algorithmNav.appendChild(button);
+    const nav = this.elements.algorithmNav;
+    nav.innerHTML = `
+      <a class="nav-back" href="./"><span aria-hidden="true">←</span> Все алгоритмы</a>
+      <div class="nav-neighbors">
+        <a class="nav-neighbor" data-direction="-1"><span class="nav-neighbor-arrow" aria-hidden="true">←</span><span class="nav-neighbor-text"><small>Предыдущий</small><span></span></span></a>
+        <a class="nav-neighbor" data-direction="1"><span class="nav-neighbor-text"><small>Следующий</small><span></span></span><span class="nav-neighbor-arrow" aria-hidden="true">→</span></a>
+      </div>
+    `;
+    const handleLink = (event, id) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      this.navigate(id);
+    };
+    nav.querySelector(".nav-back").addEventListener("click", event => handleLink(event, null));
+    nav.querySelectorAll(".nav-neighbor").forEach(link => {
+      link.addEventListener("click", event => handleLink(event, link.dataset.algorithm));
     });
+    document.querySelector(".brand").addEventListener("click", event => handleLink(event, null));
+    this.headerCatalogLink.addEventListener("click", event => handleLink(event, null));
   }
 
   updateNavigation() {
-    this.elements.algorithmNav.querySelectorAll("button").forEach(button => {
-      const active = button.dataset.algorithm === this.algorithm.id;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
+    const algorithms = getAlgorithms();
+    const index = algorithms.findIndex(algorithm => algorithm.id === this.algorithm.id);
+    this.elements.algorithmNav.querySelectorAll(".nav-neighbor").forEach(link => {
+      const neighbor = algorithms[(index + Number(link.dataset.direction) + algorithms.length) % algorithms.length];
+      link.dataset.algorithm = neighbor.id;
+      link.href = `?algorithm=${encodeURIComponent(neighbor.id)}`;
+      link.title = neighbor.name;
+      link.querySelector(".nav-neighbor-text > span").textContent = `${neighbor.shortName} · ${neighbor.name}`;
+      link.hidden = algorithms.length < 2;
     });
   }
 
@@ -325,6 +386,7 @@ export class VisualizerApp {
   }
 
   handleKeyboard(event) {
+    if (!this.algorithm) return;
     const tag = document.activeElement.tagName;
     if (["INPUT", "SELECT", "TEXTAREA"].includes(tag) || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.code === "Space" && tag !== "BUTTON" && tag !== "A") {

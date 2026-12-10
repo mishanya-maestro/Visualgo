@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Интерактивная библиотека алгоритмов: пошаговые визуализации, код и понятные объяснения.">
-  <title>Algo Lab — библиотека алгоритмов</title>
+  <title>Visualgo — библиотека алгоритмов</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
   <div class="ambient ambient-two"></div>
 
   <header class="site-header">
-    <a class="brand" href="./" aria-label="Algo Lab">
+    <a class="brand" href="./" aria-label="Visualgo">
       <svg class="brand-mark" viewBox="0 0 34 34" fill="none" aria-hidden="true">
         <path d="M9 8.5 17 14l8-5.5M17 14v11" stroke="currentColor" stroke-width="1.8"/>
         <circle cx="9" cy="8" r="4" fill="currentColor"/>
@@ -23,13 +23,31 @@
         <circle cx="17" cy="26" r="4" fill="currentColor"/>
         <circle cx="17" cy="14" r="2.5" fill="#0b0e13" stroke="currentColor" stroke-width="1.5"/>
       </svg>
-      <span>algo<span class="brand-dot">.</span>lab</span>
+      <span>visu<span class="brand-dot">algo</span></span>
     </a>
     <div class="header-center"><span class="status-dot"></span> БИБЛИОТЕКА АЛГОРИТМОВ</div>
-    <a class="header-link" href="#architecture">Архитектура проекта <span>↗</span></a>
+    <a class="header-link" id="header-catalog-link" href="./">Все алгоритмы <span>↗</span></a>
   </header>
 
   <main>
+    <section class="catalog-page" id="catalog-page" aria-label="Каталог алгоритмов" hidden>
+      <div class="intro catalog-intro">
+        <div>
+          <div class="eyebrow"><span>00</span><span id="catalog-count">КАТАЛОГ</span></div>
+          <h1>Алгоритмы,<br><span class="intro-subtitle">которые видно.</span></h1>
+        </div>
+        <p class="intro-copy">Выберите алгоритм, чтобы пройти его по шагам: визуализация, код с подсветкой строк и объяснение каждого действия.</p>
+      </div>
+      <label class="catalog-search">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input type="search" id="catalog-search" placeholder="Поиск по названию, категории или описанию" aria-label="Поиск алгоритма" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="catalog-groups" id="catalog-groups"></div>
+      <div class="catalog-empty" id="catalog-empty" hidden>Ничего не найдено. Попробуйте другой запрос.</div>
+    </section>
+
+    <div class="algorithm-page" id="algorithm-page" hidden>
     <section class="intro">
       <div>
         <div class="eyebrow"><span id="algorithm-number">01</span><span id="algorithm-category">ОБХОД ГРАФА</span></div>
@@ -127,38 +145,11 @@
       <div class="about-title"><span class="eyebrow"><span>02</span> КОРОТКО О ГЛАВНОМ</span><h2 id="about-title">Как работает DFS?</h2></div>
       <div class="principles" id="principles"></div>
     </section>
+    </div>
 
-    <section class="architecture-section" id="architecture">
-      <div class="architecture-copy">
-        <span class="eyebrow"><span>03</span> АРХИТЕКТУРА ПРОЕКТА</span>
-        <h2>Новый алгоритм —<br>новая папка.</h2>
-        <p>Интерфейс и движок не зависят от алгоритмов. Скопируйте шаблон, измените его файлы и добавьте модуль в каталог — не выходя из папки algorithms.</p>
-        <a href="js/algorithms/README.md" target="_blank" rel="noopener">Как добавить алгоритм <span>↗</span></a>
-      </div>
-      <div class="architecture-card">
-        <div class="window-bar"><div><i></i><i></i><i></i></div><span>project-structure</span><span class="window-status">MODULAR</span></div>
-        <pre><span class="tree-muted">js/</span>
-├── <span class="tree-accent">algorithms/</span>
-│   ├── index.js      <span class="tree-comment">// каталог алгоритмов</span>
-│   ├── README.md     <span class="tree-comment">// инструкция</span>
-│   ├── _template/    <span class="tree-comment">// копируйте эту папку</span>
-│   ├── dfs/
-│   ├── bfs/
-│   └── binary-search/
-│       ├── index.js      <span class="tree-comment">// описание и настройки</span>
-│       ├── algorithm.js  <span class="tree-comment">// шаги алгоритма</span>
-│       ├── view.js       <span class="tree-comment">// визуализация</span>
-│       ├── panels.js     <span class="tree-comment">// панели состояния</span>
-│       ├── code.js       <span class="tree-comment">// код и подсветка</span>
-│       └── styles.css    <span class="tree-comment">// локальные стили</span>
-├── core/
-└── visualizations/</pre>
-        <div class="architecture-footer"><span>01 · Скопировать шаблон</span><span>02 · Изменить файлы</span><span>03 · Добавить в каталог</span></div>
-      </div>
-    </section>
   </main>
 
-  <footer><span>algo.lab</span><span>Алгоритмы становятся понятнее, когда их видно.</span><span>MODULAR · INTERACTIVE · EXTENSIBLE</span></footer>
+  <footer><span>visualgo</span><span>Алгоритмы становятся понятнее, когда их видно.</span><span>MODULAR · INTERACTIVE · EXTENSIBLE</span></footer>
   <div class="toast" id="toast" role="status">Код скопирован</div>
   <script type="module" src="js/main.js"></script>
 </body>

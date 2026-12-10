@@ -1,0 +1,35 @@
+.state-block[data-variant="sieve-vars"] .sequence-node { width: auto; min-width: 54px; padding: 0 8px; }
+
+.sieve-stage { position: absolute; inset: 0; padding: 24px 27px 21px; background-image: radial-gradient(circle, #2a323c 1px, transparent 1px); background-size: 22px 22px; }
+.sieve-meta { display: flex; align-items: center; justify-content: space-between; color: #66727f; font: 8px var(--mono); letter-spacing: 1px; }
+.sieve-meta > span:first-child { display: flex; align-items: center; gap: 7px; }
+.sieve-meta b { color: #a9b4c0; font-weight: 500; }
+.sieve-meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.sieve-current { margin-right: 75px; }
+.sieve-current strong { color: var(--accent); font-size: 17px; font-weight: 500; }
+.sieve-scroll { position: absolute; left: 25px; right: 25px; top: 48px; bottom: 44px; display: flex; overflow: auto; scrollbar-width: thin; scrollbar-color: #303844 transparent; }
+.sieve-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; width: min(100%, 445px); margin: auto; }
+.sieve-cell { position: relative; display: grid; place-items: center; min-height: 26px; aspect-ratio: 5 / 4; border: 1px solid #3a4653; border-radius: 6px; background: #171e27; color: #d1d8df; font: 500 11px var(--mono); transition: background .2s, border-color .2s, color .2s, opacity .2s, transform .2s; }
+.sieve-cell small { position: absolute; right: 3px; bottom: 1px; color: #5d6976; font-size: 7px; }
+.sieve-unit { opacity: .25; border-style: dashed; }
+.sieve-composite { opacity: .32; background: #10151b; border-color: #2b333d; color: #6b7783; text-decoration: line-through; }
+.sieve-prime { border-color: var(--teal); color: var(--teal); }
+.sieve-p { opacity: 1; background: var(--accent); border-color: var(--accent); color: #0f1d29; transform: translateY(-2px); box-shadow: 0 6px 18px var(--accent-soft); }
+.sieve-m { opacity: 1; border-color: #ff7a7a; background: rgba(255, 122, 122, .14); color: #ff9c9c; transform: scale(1.08); }
+.sieve-m small, .sieve-p small { color: inherit; }
+.sieve-legend { position: absolute; bottom: 19px; left: 27px; display: flex; gap: 17px; color: #596573; font-size: 8px; }
+.sieve-legend span { display: flex; align-items: center; gap: 6px; }
+.sieve-legend i { width: 6px; height: 6px; border-radius: 2px; }
+.sieve-c-candidate { background: #354453; }
+.sieve-c-prime { border: 1px solid var(--teal); }
+.sieve-c-current { background: var(--accent); }
+.sieve-c-composite { background: #ff7a7a; }
+
+@media (max-width: 720px) {
+  .sieve-stage { padding: 20px 17px; }
+  .sieve-current { margin-right: 58px; }
+  .sieve-scroll { left: 15px; right: 15px; }
+  .sieve-grid { gap: 4px; }
+  .sieve-cell { font-size: 10px; }
+  .sieve-legend { left: 18px; gap: 11px; font-size: 7px; }
+}

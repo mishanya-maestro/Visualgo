@@ -1,0 +1,71 @@
+.state-block[data-variant="segtree-vars"] .sequence-node { width: auto; min-width: 54px; padding: 0 8px; }
+.settings-field[data-key="mode"] .preset.active { border-color: color-mix(in srgb, var(--accent) 45%, #272e38); background: var(--accent-soft); }
+
+.segtree-build-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%238b96a4' stroke-width='1.2'%3E%3Crect x='9' y='3' width='10' height='6' rx='1.5'/%3E%3Crect x='2' y='19' width='10' height='6' rx='1.5'/%3E%3Crect x='16' y='19' width='10' height='6' rx='1.5'/%3E%3Cpath d='M7 19l5-10m9 10l-5-10'/%3E%3C/g%3E%3C/svg%3E"); }
+.segtree-query-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%238b96a4' stroke-width='1.2'%3E%3Cpath d='M3 20h22M3 16v8m22-8v8'/%3E%3Cpath d='M8 13V6m6 7V3m6 10V8'/%3E%3C/g%3E%3Ccircle cx='14' cy='3' r='2' fill='%238b96a4'/%3E%3C/svg%3E"); }
+.segtree-update-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%238b96a4' stroke-width='1.2'%3E%3Crect x='9' y='3' width='10' height='6' rx='1.5'/%3E%3Crect x='9' y='19' width='10' height='6' rx='1.5'/%3E%3Cpath d='M14 19V9m-3 3l3-3 3 3'/%3E%3C/g%3E%3C/svg%3E"); }
+
+.segtree-stage { position: absolute; inset: 0; padding: 24px 27px 21px; background-image: radial-gradient(circle, #2a323c 1px, transparent 1px); background-size: 22px 22px; }
+.segtree-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #66727f; font: 8px var(--mono); letter-spacing: 1px; }
+.segtree-meta > span:first-child { display: flex; align-items: center; gap: 7px; }
+.segtree-meta b { font-weight: 400; }
+.segtree-meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.segtree-result { display: flex; align-items: center; gap: 8px; margin-right: 75px; }
+.segtree-result strong { color: var(--accent); font-size: 17px; font-weight: 500; }
+.segtree-svg { position: absolute; left: 20px; right: 20px; top: 46px; bottom: 44px; width: calc(100% - 40px); height: calc(100% - 90px); overflow: visible; }
+
+.segtree-edges line { stroke: #2f3945; stroke-width: 1.2; transition: stroke .2s; }
+.segtree-edges line.on-stack { stroke: var(--accent); stroke-width: 1.8; }
+
+.segtree-node rect { fill: #171e27; stroke: #3a4653; stroke-width: 1; transition: fill .2s, stroke .2s; }
+.segtree-node text { text-anchor: middle; font-family: var(--mono); }
+.segtree-value { fill: #d1d8df; font-size: 12px; font-weight: 500; }
+.segtree-range { fill: #53606e; font-size: 8px; }
+.segtree-return { text-anchor: start !important; fill: var(--teal); font-size: 9px; }
+.segtree-node.empty rect { fill: #10151b; stroke: #2b333d; stroke-dasharray: 3 3; }
+.segtree-node.empty .segtree-value { fill: #45505c; }
+.segtree-node.done rect { stroke: color-mix(in srgb, var(--accent) 55%, #3a4653); }
+.segtree-node.stack rect { stroke: var(--accent); }
+.segtree-node.active rect { fill: var(--accent); stroke: var(--accent); filter: drop-shadow(0 4px 12px var(--accent-soft)); }
+.segtree-node.active .segtree-value { fill: #1c1326; }
+.segtree-node.active .segtree-range, .segtree-node.stack .segtree-range { fill: var(--accent); }
+.segtree-node.inside rect { fill: rgba(88, 217, 202, .14); stroke: var(--teal); }
+.segtree-node.inside .segtree-value { fill: var(--teal); }
+.segtree-node.inside.active rect { fill: var(--teal); }
+.segtree-node.inside.active .segtree-value { fill: #10231f; }
+.segtree-node.partial rect { stroke: var(--accent); stroke-dasharray: 4 2; }
+.segtree-node.outside { opacity: .35; }
+.segtree-node.outside.active { opacity: 1; }
+.segtree-node.outside.active rect { fill: #2a313b; stroke: #6b7683; }
+.segtree-node.outside.active .segtree-value { fill: #c1c9d1; }
+.segtree-node.path rect { stroke: var(--accent); stroke-dasharray: 4 2; }
+.segtree-node.updated rect { fill: rgba(255, 172, 102, .14); stroke: var(--orange); }
+.segtree-node.updated .segtree-value { fill: var(--orange); }
+.segtree-node.updated.active rect { fill: var(--orange); stroke: var(--orange); }
+.segtree-node.updated.active .segtree-value { fill: #2a1a0c; }
+
+.segtree-array-label { fill: #53606e; font: 8px var(--mono); letter-spacing: 1px; }
+.segtree-cell rect { fill: #141a22; stroke: #34404c; }
+.segtree-cell text { text-anchor: middle; font-family: var(--mono); }
+.segtree-cell-value { fill: #c3ccd5; font-size: 12px; }
+.segtree-cell-index { fill: #53606e; font-size: 8px; }
+.segtree-cell.in-range rect { fill: rgba(88, 217, 202, .08); stroke: color-mix(in srgb, var(--teal) 60%, #34404c); }
+.segtree-cell.highlight rect { stroke: var(--accent); fill: var(--accent-soft); }
+.segtree-cell.highlight .segtree-cell-index { fill: var(--accent); }
+
+.segtree-legend { position: absolute; bottom: 19px; left: 27px; display: flex; gap: 17px; color: #596573; font-size: 8px; }
+.segtree-legend span { display: flex; align-items: center; gap: 6px; }
+.segtree-legend i { width: 7px; height: 7px; border-radius: 2px; }
+.segtree-key-active { background: var(--accent); }
+.segtree-key-stack, .segtree-key-path, .segtree-key-partial { border: 1px dashed var(--accent); }
+.segtree-key-done { border: 1px solid color-mix(in srgb, var(--accent) 55%, #3a4653); }
+.segtree-key-inside { background: var(--teal); }
+.segtree-key-outside { background: #2a313b; }
+.segtree-key-updated { background: var(--orange); }
+
+@media (max-width: 720px) {
+  .segtree-stage { padding: 20px 17px; }
+  .segtree-result { margin-right: 58px; }
+  .segtree-svg { left: 10px; right: 10px; width: calc(100% - 20px); }
+  .segtree-legend { left: 18px; gap: 11px; font-size: 7px; }
+}
