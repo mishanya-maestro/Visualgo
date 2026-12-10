@@ -1,17 +1,9 @@
 import { createSteps } from "./algorithm.js";
+import { createView } from "./view.js";
+import { getStatePanels, structure } from "./panels.js";
 import { sources } from "./code.js";
-import { createGraphView } from "../../visualizations/graph/graph-view.js";
 import { createGraphSettings } from "../../visualizations/graph/graph-settings.js";
-import { createTraversalPanels, createTraversalPhases } from "../../visualizations/graph/traversal-panels.js";
-
-const structure = {
-  name: "Очередь",
-  upperName: "ОЧЕРЕДЬ",
-  technique: "FIFO",
-  emptyText: "Очередь пуста",
-  checkKicker: "ПРОВЕРКА ОЧЕРЕДИ",
-  pushKicker: "ДОБАВЛЯЕМ В ОЧЕРЕДЬ"
-};
+import { createTraversalPhases } from "../../visualizations/graph/traversal-panels.js";
 
 export const bfsAlgorithm = {
   id: "bfs",
@@ -43,6 +35,6 @@ export const bfsAlgorithm = {
   phases: createTraversalPhases(structure),
   sources,
   createSteps,
-  createView: createGraphView,
-  getStatePanels: createTraversalPanels(structure)
+  createView,
+  getStatePanels
 };

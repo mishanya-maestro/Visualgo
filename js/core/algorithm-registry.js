@@ -1,8 +1,4 @@
-import { dfsAlgorithm } from "../algorithms/dfs/index.js";
-import { bfsAlgorithm } from "../algorithms/bfs/index.js";
-import { binarySearchAlgorithm } from "../algorithms/binary-search/index.js";
-
-const algorithms = [dfsAlgorithm, bfsAlgorithm, binarySearchAlgorithm];
+import { algorithms } from "../algorithms/index.js";
 const requiredMethods = ["createSteps", "createView", "getStatePanels"];
 
 function validateAlgorithm(algorithm) {

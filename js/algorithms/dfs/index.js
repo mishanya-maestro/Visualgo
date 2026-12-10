@@ -1,17 +1,9 @@
 import { createSteps } from "./algorithm.js";
+import { createView } from "./view.js";
+import { getStatePanels, structure } from "./panels.js";
 import { sources } from "./code.js";
-import { createGraphView } from "../../visualizations/graph/graph-view.js";
 import { createGraphSettings } from "../../visualizations/graph/graph-settings.js";
-import { createTraversalPanels, createTraversalPhases } from "../../visualizations/graph/traversal-panels.js";
-
-const structure = {
-  name: "Стек",
-  upperName: "СТЕК",
-  technique: "LIFO",
-  emptyText: "Стек пуст",
-  checkKicker: "ПРОВЕРКА СТЕКА",
-  pushKicker: "ДОБАВЛЯЕМ В СТЕК"
-};
+import { createTraversalPhases } from "../../visualizations/graph/traversal-panels.js";
 
 export const dfsAlgorithm = {
   id: "dfs",
@@ -43,6 +35,6 @@ export const dfsAlgorithm = {
   phases: createTraversalPhases(structure),
   sources,
   createSteps,
-  createView: createGraphView,
-  getStatePanels: createTraversalPanels(structure)
+  createView,
+  getStatePanels
 };

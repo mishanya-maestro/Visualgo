@@ -132,28 +132,28 @@
       <div class="architecture-copy">
         <span class="eyebrow"><span>03</span> АРХИТЕКТУРА ПРОЕКТА</span>
         <h2>Новый алгоритм —<br>новая папка.</h2>
-        <p>Интерфейс и движок не зависят от алгоритмов. Скопируйте модуль, опишите шаги и подключите его в реестре — остальное страница соберёт сама.</p>
-        <a href="README.md" target="_blank" rel="noopener">Открыть руководство <span>↗</span></a>
+        <p>Интерфейс и движок не зависят от алгоритмов. Скопируйте шаблон, измените его файлы и добавьте модуль в каталог — не выходя из папки algorithms.</p>
+        <a href="js/algorithms/README.md" target="_blank" rel="noopener">Как добавить алгоритм <span>↗</span></a>
       </div>
       <div class="architecture-card">
         <div class="window-bar"><div><i></i><i></i><i></i></div><span>project-structure</span><span class="window-status">MODULAR</span></div>
         <pre><span class="tree-muted">js/</span>
 ├── <span class="tree-accent">algorithms/</span>
+│   ├── index.js      <span class="tree-comment">// каталог алгоритмов</span>
+│   ├── README.md     <span class="tree-comment">// инструкция</span>
+│   ├── _template/    <span class="tree-comment">// копируйте эту папку</span>
 │   ├── dfs/
 │   ├── bfs/
-│   ├── binary-search/
-│   │   ├── index.js      <span class="tree-comment">// описание и настройки</span>
-│   │   ├── algorithm.js  <span class="tree-comment">// генератор шагов</span>
-│   │   ├── view.js       <span class="tree-comment">// своя визуализация</span>
-│   │   ├── panels.js     <span class="tree-comment">// панели состояния</span>
-│   │   └── code.js       <span class="tree-comment">// примеры кода</span>
-│   └── your-algorithm/
+│   └── binary-search/
+│       ├── index.js      <span class="tree-comment">// описание и настройки</span>
+│       ├── algorithm.js  <span class="tree-comment">// шаги алгоритма</span>
+│       ├── view.js       <span class="tree-comment">// визуализация</span>
+│       ├── panels.js     <span class="tree-comment">// панели состояния</span>
+│       ├── code.js       <span class="tree-comment">// код и подсветка</span>
+│       └── styles.css    <span class="tree-comment">// локальные стили</span>
 ├── core/
-│   ├── playback-engine.js
-│   ├── settings-panel.js
-│   └── code-renderer.js
 └── visualizations/</pre>
-        <div class="architecture-footer"><span>01 · Скопировать модуль</span><span>02 · Описать шаги</span><span>03 · Добавить в реестр</span></div>
+        <div class="architecture-footer"><span>01 · Скопировать шаблон</span><span>02 · Изменить файлы</span><span>03 · Добавить в каталог</span></div>
       </div>
     </section>
   </main>

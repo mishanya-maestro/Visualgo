@@ -13,6 +13,7 @@ export class VisualizerApp {
     this.language = "javascript";
     this.view = null;
     this.settingsPanel = null;
+    this.algorithmStyles = null;
     this.toastTimer = null;
     this.elements = this.collectElements();
     this.engine = new PlaybackEngine(engine => this.render(engine));
@@ -47,6 +48,7 @@ export class VisualizerApp {
     this.settingsPanel?.dispose?.();
     this.algorithm = getAlgorithm(id);
     this.settings = this.getDefaultSettings();
+    this.loadAlgorithmStyles();
     this.applyAlgorithmMetadata();
     this.buildSettingsPanel();
     this.view = this.algorithm.createView({
@@ -59,6 +61,15 @@ export class VisualizerApp {
 
   getDefaultSettings() {
     return JSON.parse(JSON.stringify(this.algorithm.defaults || {}));
+  }
+
+  loadAlgorithmStyles() {
+    this.algorithmStyles?.remove();
+    this.algorithmStyles = document.createElement("link");
+    this.algorithmStyles.rel = "stylesheet";
+    this.algorithmStyles.dataset.algorithmStyles = "";
+    this.algorithmStyles.href = new URL(`../algorithms/${this.algorithm.id}/styles.css`, import.meta.url).href;
+    document.head.appendChild(this.algorithmStyles);
   }
 
   applyAlgorithmMetadata() {
