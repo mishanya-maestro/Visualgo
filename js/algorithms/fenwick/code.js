@@ -1,0 +1,111 @@
+export const sources = {
+  javascript: {
+    file: "fenwick.js",
+    lines: [
+      "class Fenwick {",
+      "  constructor(a) {",
+      "    this.n = a.length;",
+      "    this.t = new Array(this.n + 1).fill(0);",
+      "    for (let i = 1; i <= this.n; i++) {",
+      "      this.t[i] += a[i - 1];",
+      "      const j = i + (i & -i);",
+      "      if (j <= this.n) this.t[j] += this.t[i];",
+      "    }",
+      "  }",
+      "  sum(i) {",
+      "    let result = 0;",
+      "    for (; i > 0; i -= i & -i) {",
+      "      result += this.t[i];",
+      "    }",
+      "    return result;",
+      "  }",
+      "  rangeSum(l, r) {",
+      "    return this.sum(r) - this.sum(l - 1);",
+      "  }",
+      "  add(i, delta) {",
+      "    for (; i <= this.n; i += i & -i) {",
+      "      this.t[i] += delta;",
+      "    }",
+      "  }",
+      "}"
+    ],
+    map: {
+      "build-init": [3, 4], "build-add": [5, 6], "build-push": [7, 8], "build-done": [2],
+      "query-init": [18, 19], "query-step": [13, 14], "query-switch": [16, 19], "query-done": [19],
+      "update-init": [21], "update-step": [22, 23], "update-done": [21]
+    }
+  },
+  python: {
+    file: "fenwick.py",
+    lines: [
+      "class Fenwick:",
+      "    def __init__(self, a):",
+      "        self.n = len(a)",
+      "        self.t = [0] * (self.n + 1)",
+      "        for i in range(1, self.n + 1):",
+      "            self.t[i] += a[i - 1]",
+      "            j = i + (i & -i)",
+      "            if j <= self.n:",
+      "                self.t[j] += self.t[i]",
+      "",
+      "    def sum(self, i):",
+      "        result = 0",
+      "        while i > 0:",
+      "            result += self.t[i]",
+      "            i -= i & -i",
+      "        return result",
+      "",
+      "    def range_sum(self, l, r):",
+      "        return self.sum(r) - self.sum(l - 1)",
+      "",
+      "    def add(self, i, delta):",
+      "        while i <= self.n:",
+      "            self.t[i] += delta",
+      "            i += i & -i"
+    ],
+    map: {
+      "build-init": [3, 4], "build-add": [5, 6], "build-push": [7, 8, 9], "build-done": [2],
+      "query-init": [18, 19], "query-step": [13, 14, 15], "query-switch": [16, 19], "query-done": [19],
+      "update-init": [21], "update-step": [22, 23, 24], "update-done": [21]
+    }
+  },
+  cpp: {
+    file: "fenwick.cpp",
+    lines: [
+      "#include <vector>",
+      "using namespace std;",
+      "",
+      "struct Fenwick {",
+      "    int n;",
+      "    vector<long long> t;",
+      "",
+      "    Fenwick(const vector<int>& a) : n(a.size()), t(a.size() + 1, 0) {",
+      "        for (int i = 1; i <= n; i++) {",
+      "            t[i] += a[i - 1];",
+      "            int j = i + (i & -i);",
+      "            if (j <= n) t[j] += t[i];",
+      "        }",
+      "    }",
+      "",
+      "    long long sum(int i) {",
+      "        long long result = 0;",
+      "        for (; i > 0; i -= i & -i) result += t[i];",
+      "        return result;",
+      "    }",
+      "",
+      "    long long rangeSum(int l, int r) {",
+      "        return sum(r) - sum(l - 1);",
+      "    }",
+      "",
+      "    void add(int i, int delta) {",
+      "        for (; i <= n; i += i & -i) t[i] += delta;",
+      "    }",
+      "};"
+    ],
+    map: {
+      "build-init": [8], "build-add": [9, 10], "build-push": [11, 12], "build-done": [8],
+      "query-init": [22, 23], "query-step": [18], "query-switch": [19, 23], "query-done": [23],
+      "update-init": [26], "update-step": [27], "update-done": [26]
+    }
+  }
+};

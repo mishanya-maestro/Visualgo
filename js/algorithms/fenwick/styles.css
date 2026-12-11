@@ -1,0 +1,52 @@
+.state-block[data-variant="fenwick-vars"] .sequence-node { width: auto; min-width: 54px; padding: 0 8px; }
+.settings-field[data-key="mode"] .preset.active { border-color: color-mix(in srgb, var(--accent) 45%, #272e38); background: var(--accent-soft); }
+
+.fenwick-build-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%238b96a4' stroke-width='1.2'%3E%3Crect x='2' y='3' width='24' height='5' rx='1.5'/%3E%3Crect x='2' y='11' width='11' height='5' rx='1.5'/%3E%3Crect x='2' y='19' width='5' height='5' rx='1.5'/%3E%3Crect x='15' y='19' width='5' height='5' rx='1.5'/%3E%3C/g%3E%3C/svg%3E"); }
+.fenwick-query-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%238b96a4' stroke-width='1.2'%3E%3Cpath d='M3 20h22M3 16v8m22-8v8'/%3E%3Cpath d='M14 4v10m-5-5h10'/%3E%3C/g%3E%3C/svg%3E"); }
+.fenwick-update-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%238b96a4' stroke-width='1.2'%3E%3Crect x='3' y='19' width='6' height='6' rx='1.5'/%3E%3Cpath d='M6 19V13h8V7h8v-3m-3 3l3-3 3 3'/%3E%3C/g%3E%3C/svg%3E"); }
+
+.fenwick-stage { position: absolute; inset: 0; padding: 24px 27px 21px; background-image: radial-gradient(circle, #2a323c 1px, transparent 1px); background-size: 22px 22px; }
+.fenwick-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #66727f; font: 8px var(--mono); letter-spacing: 1px; }
+.fenwick-meta > span:first-child { display: flex; align-items: center; gap: 7px; }
+.fenwick-meta b { font-weight: 400; }
+.fenwick-meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.fenwick-result { display: flex; align-items: center; gap: 8px; margin-right: 75px; }
+.fenwick-result strong { color: var(--accent); font-size: 17px; font-weight: 500; }
+.fenwick-svg { position: absolute; left: 20px; top: 50px; width: calc(100% - 40px); height: calc(100% - 96px); overflow: visible; }
+
+.fenwick-guides line { stroke: #1f262f; stroke-dasharray: 2 4; }
+.fenwick-level { fill: #3f4955; font: 8px var(--mono); }
+.fenwick-bar rect { fill: #171e27; stroke: #3a4653; transition: fill .2s, stroke .2s; }
+.fenwick-bar-label { fill: #aab4be; font: 10px var(--mono); text-anchor: end; }
+.fenwick-bar.empty rect { fill: #10151b; stroke: #2b333d; stroke-dasharray: 3 3; }
+.fenwick-bar.empty .fenwick-bar-label { fill: #4a5561; }
+.fenwick-bar.path rect { fill: rgba(88, 217, 202, .12); stroke: var(--teal); }
+.fenwick-bar.path .fenwick-bar-label { fill: var(--teal); }
+.fenwick-bar.target rect { fill: rgba(255, 172, 102, .16); stroke: var(--orange); }
+.fenwick-bar.target .fenwick-bar-label { fill: var(--orange); }
+.fenwick-bar.current rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; filter: drop-shadow(0 4px 12px var(--accent-soft)); }
+.fenwick-bar.current .fenwick-bar-label { fill: var(--accent); font-weight: 500; }
+
+.fenwick-array-label { fill: #53606e; font: 11px var(--mono); }
+.fenwick-cell rect { fill: #141a22; stroke: #34404c; }
+.fenwick-cell text { text-anchor: middle; font-family: var(--mono); }
+.fenwick-cell-value { fill: #c3ccd5; font-size: 12px; }
+.fenwick-cell-index { fill: #6b7683; font-size: 9px; }
+.fenwick-bits { fill: #3f4955; font-size: 8px; letter-spacing: 1px; }
+.fenwick-bits .low { fill: var(--accent); }
+.fenwick-cell.in-range rect { fill: rgba(88, 217, 202, .08); stroke: color-mix(in srgb, var(--teal) 60%, #34404c); }
+.fenwick-cell.highlight rect { stroke: var(--accent); fill: var(--accent-soft); }
+
+.fenwick-legend { position: absolute; bottom: 19px; left: 27px; display: flex; gap: 17px; color: #596573; font-size: 8px; }
+.fenwick-legend span { display: flex; align-items: center; gap: 6px; }
+.fenwick-legend i { width: 7px; height: 7px; border-radius: 2px; }
+.fenwick-key-current { background: var(--accent); }
+.fenwick-key-target { background: var(--orange); }
+.fenwick-key-path { background: var(--teal); }
+
+@media (max-width: 720px) {
+  .fenwick-stage { padding: 20px 17px; }
+  .fenwick-result { margin-right: 58px; }
+  .fenwick-svg { left: 10px; width: calc(100% - 20px); }
+  .fenwick-legend { left: 18px; gap: 11px; font-size: 7px; }
+}

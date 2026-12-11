@@ -1,0 +1,14 @@
+# Локальные настройки Claude Code
+.claude/
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python (локальный сервер)
+__pycache__/
+*.pyc
+
+# Логи
+*.log

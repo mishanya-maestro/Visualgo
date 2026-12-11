@@ -1,0 +1,39 @@
+.wg-grid { position: absolute; inset: 0; background-image: radial-gradient(circle, #2a323c 1px, transparent 1px); background-size: 22px 22px; }
+.wg-svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+
+.wg-edge { stroke: #303946; stroke-width: 1.6; transition: stroke .25s, stroke-width .25s, opacity .25s; }
+.wg-edge.tree { stroke: var(--teal); stroke-width: 2.4; }
+.wg-edge.active { stroke: var(--accent); stroke-width: 2.8; filter: drop-shadow(0 0 4px var(--accent-soft)); }
+.wg-edge.rejected { stroke: #8a5363; stroke-width: 2.2; stroke-dasharray: 5 4; }
+.wg-edge.muted { opacity: .35; }
+.wg-arrow-head { fill: #4b5664; }
+
+.wg-weight rect { fill: #0e1218; stroke: #2b333d; }
+.wg-weight text { fill: #8a95a1; font: 10px var(--mono); text-anchor: middle; dominant-baseline: central; }
+.wg-weight.tree text { fill: var(--teal); }
+.wg-weight.tree rect { stroke: color-mix(in srgb, var(--teal) 50%, #2b333d); }
+.wg-weight.active rect { fill: var(--accent); stroke: var(--accent); }
+.wg-weight.active text { fill: #121212; font-weight: 600; }
+.wg-weight.rejected text { fill: #d2849a; }
+
+.wg-node { outline: none; }
+.wg-node[role="button"] { cursor: pointer; }
+.wg-halo { fill: transparent; stroke: transparent; transition: .25s; }
+.wg-circle { fill: #171d26; stroke: #4b5664; stroke-width: 1.5; transition: .25s; }
+.wg-label { fill: #c8ced6; font: 500 13px var(--mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.wg-node[role="button"]:hover .wg-circle, .wg-node:focus .wg-circle { stroke: #a5b0bc; fill: #202833; }
+.wg-node.queued .wg-circle { stroke: var(--orange); stroke-dasharray: 3 3; fill: #211d1a; }
+.wg-node.queued .wg-label { fill: var(--orange); }
+.wg-node.done .wg-circle { fill: #16312f; stroke: var(--teal); }
+.wg-node.done .wg-label { fill: #8ceade; }
+.wg-node.neighbor .wg-circle { stroke: var(--accent); stroke-width: 2; }
+.wg-node.current .wg-circle { fill: var(--accent); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 10px var(--accent-soft)); }
+.wg-node.current .wg-label { fill: #121212; font-weight: 600; }
+.wg-node.current .wg-halo { fill: var(--accent-soft); stroke: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+.wg-badge rect { fill: #0e1218; stroke: #3a4653; }
+.wg-badge text { fill: #aab4be; font: 10px var(--mono); text-anchor: middle; dominant-baseline: central; }
+.wg-node.done .wg-badge rect { stroke: var(--teal); }
+.wg-node.done .wg-badge text { fill: var(--teal); }
+.wg-node.current .wg-badge rect, .wg-node.neighbor .wg-badge rect { stroke: var(--accent); }
+.wg-node.current .wg-badge text, .wg-node.neighbor .wg-badge text { fill: var(--accent); }

@@ -1,0 +1,45 @@
+.state-block[data-variant="tp-vars"] .sequence-node { width: auto; min-width: 50px; padding: 0 7px; }
+.settings-field[data-key="mode"] .preset.active { border-color: color-mix(in srgb, var(--accent) 45%, #272e38); background: var(--accent-soft); }
+.tp-pair-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%238b96a4' stroke-width='1.2'%3E%3Crect x='2' y='12' width='24' height='7' rx='1.5'/%3E%3Cpath d='M5 4v6m-2-2l2 2 2-2M23 4v6m-2-2l2 2 2-2M9 15h10m-2-2l2 2-2 2M11 13l-2 2 2 2'/%3E%3C/g%3E%3C/svg%3E"); }
+.tp-window-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%238b96a4' stroke-width='1.2'%3E%3Crect x='2' y='12' width='24' height='7' rx='1.5'/%3E%3Crect x='8' y='9' width='11' height='13' rx='2'/%3E%3Cpath d='M10 5h8m-2-2l2 2-2 2'/%3E%3C/g%3E%3C/svg%3E"); }
+
+.tp-stage { position: absolute; inset: 0; padding: 24px 27px 21px; background-image: radial-gradient(circle, #2a323c 1px, transparent 1px); background-size: 22px 22px; }
+.tp-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #66727f; font: 8px var(--mono); letter-spacing: 1px; }
+.tp-meta > span:first-child { display: flex; align-items: center; gap: 7px; }
+.tp-meta b { font-weight: 400; }
+.tp-meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.tp-status { display: flex; align-items: center; gap: 8px; margin-right: 75px; white-space: nowrap; }
+.tp-status strong { color: var(--accent); font-size: 17px; font-weight: 500; }
+.tp-scroll { position: absolute; left: 25px; right: 25px; top: 50%; transform: translateY(-50%); overflow-x: auto; overflow-y: hidden; padding: 18px 2px; scrollbar-width: thin; scrollbar-color: #303844 transparent; }
+.tp-cells { display: grid; grid-template-columns: repeat(var(--tp-size), minmax(34px, 1fr)); gap: 6px; min-width: calc(var(--tp-size) * 40px); }
+.tp-item { display: flex; flex-direction: column; align-items: stretch; transition: opacity .25s; }
+.tp-marker { height: 19px; color: var(--accent); font: 9px var(--mono); text-align: center; white-space: nowrap; }
+.tp-value { height: 50px; display: grid; place-items: center; border: 1px solid #3a4653; border-radius: 7px; background: #171e27; color: #d1d8df; font: 500 13px var(--mono); transition: background .25s, border-color .25s, color .25s, transform .25s; }
+.tp-bar { height: 4px; margin-top: 7px; border-radius: 2px; background: transparent; transition: background .25s; }
+.tp-index { color: #53606e; font: 8px var(--mono); text-align: center; margin-top: 6px; }
+.tp-item.outside { opacity: .25; }
+.tp-item.discarded .tp-value { text-decoration: line-through; background: #10151b; border-color: #2b333d; }
+.tp-item.pending { opacity: .45; }
+.tp-item.in-window .tp-value { border-color: color-mix(in srgb, var(--accent) 55%, #3a4653); background: var(--accent-soft); }
+.tp-item.pointer { opacity: 1; }
+.tp-item.pointer .tp-value { background: var(--accent); border-color: var(--accent); color: #2a2208; transform: translateY(-4px); box-shadow: 0 7px 22px var(--accent-soft); }
+.tp-item.pointer .tp-index { color: var(--accent); }
+.tp-item.best .tp-bar { background: var(--teal); }
+.tp-item.found .tp-value { background: var(--teal); border-color: var(--teal); color: #10231f; }
+
+.tp-legend { position: absolute; bottom: 19px; left: 27px; display: flex; gap: 17px; color: #596573; font-size: 8px; }
+.tp-legend span { display: flex; align-items: center; gap: 6px; }
+.tp-legend i { width: 7px; height: 7px; border-radius: 2px; }
+.tp-key-pointer { background: var(--accent); }
+.tp-key-range { background: #354453; }
+.tp-key-discarded { border: 1px solid #35404c; }
+.tp-key-best { background: var(--teal); }
+
+@media (max-width: 720px) {
+  .tp-stage { padding: 20px 17px; }
+  .tp-meta { font-size: 7px; }
+  .tp-status { margin-right: 58px; }
+  .tp-scroll { left: 15px; right: 15px; }
+  .tp-cells { grid-template-columns: repeat(var(--tp-size), 34px); gap: 5px; }
+  .tp-legend { left: 18px; gap: 11px; font-size: 7px; }
+}
