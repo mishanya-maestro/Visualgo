@@ -1,6 +1,6 @@
 # Visualgo
 
-Библиотека интерактивных алгоритмов без сборки и внешних JavaScript-зависимостей. В проекте есть DFS, BFS, бинарный поиск, решето Эратосфена, дерево отрезков, дерево Фенвика, два указателя, алгоритм Евклида и алгоритм Дейкстры: у них разные данные и визуализации, но одинаковый контракт и устройство папок.
+Библиотека интерактивных алгоритмов без сборки и внешних JavaScript-зависимостей. В проекте есть DFS, BFS, бинарный поиск, решето Эратосфена, дерево отрезков, дерево Фенвика, два указателя, алгоритм Евклида, алгоритм Дейкстры и heavy-light декомпозиция: у них разные данные и визуализации, но одинаковый контракт и устройство папок.
 
 ## Запуск
 
@@ -10,7 +10,7 @@
 python -m http.server 8000
 ```
 
-Откройте `http://localhost:8000` — на главной откроется каталог алгоритмов. Прямые ссылки на визуализатор: `?algorithm=dfs`, `?algorithm=bfs`, `?algorithm=binary-search`, `?algorithm=sieve`, `?algorithm=segment-tree`, `?algorithm=fenwick`, `?algorithm=two-pointers`, `?algorithm=euclid`, `?algorithm=dijkstra`.
+Откройте `http://localhost:8000` — на главной откроется каталог алгоритмов. Прямые ссылки на визуализатор: `?algorithm=dfs`, `?algorithm=bfs`, `?algorithm=binary-search`, `?algorithm=sieve`, `?algorithm=segment-tree`, `?algorithm=fenwick`, `?algorithm=two-pointers`, `?algorithm=euclid`, `?algorithm=dijkstra`, `?algorithm=hld`.
 
 ## Добавление алгоритма
 

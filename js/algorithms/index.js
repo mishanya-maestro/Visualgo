@@ -7,6 +7,7 @@ import { fenwickAlgorithm } from "./fenwick/index.js";
 import { twoPointersAlgorithm } from "./two-pointers/index.js";
 import { euclidAlgorithm } from "./euclid/index.js";
 import { dijkstraAlgorithm } from "./dijkstra/index.js";
+import { hldAlgorithm } from "./hld/index.js";
 
 export const algorithms = [
   dfsAlgorithm,
@@ -17,5 +18,6 @@ export const algorithms = [
   fenwickAlgorithm,
   twoPointersAlgorithm,
   euclidAlgorithm,
-  dijkstraAlgorithm
+  dijkstraAlgorithm,
+  hldAlgorithm
 ];
