@@ -31,11 +31,22 @@ export const sources = {
       "  if (depth[a] > depth[b]) [a, b] = [b, a];",
       "  res = Math.max(res, seg.query(pos[a], pos[b]));",
       "  return res;",
+      "}",
+      "",
+      "function updatePath(a, b, d) {",
+      "  while (head[a] !== head[b]) {",
+      "    if (depth[head[a]] < depth[head[b]]) [a, b] = [b, a];",
+      "    seg.add(pos[head[a]], pos[a], d);",
+      "    a = parent[head[a]];",
+      "  }",
+      "  if (depth[a] > depth[b]) [a, b] = [b, a];",
+      "  seg.add(pos[a], pos[b], d);",
       "}"
     ],
     map: {
       init: [1], size: [2, 6, 7], dfs2: [11], "chain-start": [12, 13, 14, 17], "chain-extend": [12, 13, 14, 15], done: [14],
-      "query-init": [20, 21], "query-jump": [22, 23, 24, 25], "query-same": [27, 28], "query-done": [29]
+      "query-init": [20, 21], "query-jump": [22, 23, 24, 25], "query-same": [27, 28], "query-done": [29],
+      "update-init": [32], "update-jump": [33, 34, 35, 36], "update-same": [38, 39], "update-done": [32]
     }
   },
   python: {
@@ -70,11 +81,22 @@ export const sources = {
       "        a = parent[head[a]]",
       "    if depth[a] > depth[b]:",
       "        a, b = b, a",
-      "    return max(res, seg.query(pos[a], pos[b]))"
+      "    return max(res, seg.query(pos[a], pos[b]))",
+      "",
+      "def update_path(a, b, d):",
+      "    while head[a] != head[b]:",
+      "        if depth[head[a]] < depth[head[b]]:",
+      "            a, b = b, a",
+      "        seg.add(pos[head[a]], pos[a], d)",
+      "        a = parent[head[a]]",
+      "    if depth[a] > depth[b]:",
+      "        a, b = b, a",
+      "    seg.add(pos[a], pos[b], d)"
     ],
     map: {
       init: [1], size: [2, 6, 7, 8], dfs2: [10], "chain-start": [12, 13, 14, 19], "chain-extend": [12, 13, 14, 16], done: [14],
-      "query-init": [21, 22], "query-jump": [23, 24, 25, 26, 27], "query-same": [28, 29, 30], "query-done": [30]
+      "query-init": [21, 22], "query-jump": [23, 24, 25, 26, 27], "query-same": [28, 29, 30], "query-done": [30],
+      "update-init": [32], "update-jump": [33, 34, 35, 36, 37], "update-same": [38, 39, 40], "update-done": [32]
     }
   },
   cpp: {
@@ -109,11 +131,22 @@ export const sources = {
       "    if (depth[a] > depth[b]) swap(a, b);",
       "    res = max(res, seg.query(pos[a], pos[b]));",
       "    return res;",
+      "}",
+      "",
+      "void updatePath(int a, int b, int d) {",
+      "    while (head[a] != head[b]) {",
+      "        if (depth[head[a]] < depth[head[b]]) swap(a, b);",
+      "        seg.add(pos[head[a]], pos[a], d);",
+      "        a = parent[head[a]];",
+      "    }",
+      "    if (depth[a] > depth[b]) swap(a, b);",
+      "    seg.add(pos[a], pos[b], d);",
       "}"
     ],
     map: {
       init: [1], size: [2, 6, 7], dfs2: [11], "chain-start": [12, 13, 14, 17], "chain-extend": [12, 13, 14, 15], done: [14],
-      "query-init": [20, 21], "query-jump": [22, 23, 24, 25], "query-same": [27, 28], "query-done": [29]
+      "query-init": [20, 21], "query-jump": [22, 23, 24, 25], "query-same": [27, 28], "query-done": [29],
+      "update-init": [32], "update-jump": [33, 34, 35, 36], "update-same": [38, 39], "update-done": [32]
     }
   }
 };

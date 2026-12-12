@@ -4,6 +4,8 @@ import { CodeRenderer } from "./code-renderer.js";
 import { SettingsPanel } from "./settings-panel.js";
 import { formatElapsed } from "./format.js";
 import { CatalogPage } from "./catalog-page.js";
+import { RoadmapPage } from "./roadmap-page.js";
+import { roadmap } from "../algorithms/roadmap.js";
 
 const languageNames = { javascript: "JavaScript", python: "Python", cpp: "C++" };
 
@@ -22,6 +24,8 @@ export class VisualizerApp {
     this.catalogPage = new CatalogPage({ algorithms: getAlgorithms(), onSelect: id => this.navigate(id) });
     this.algorithmPage = document.getElementById("algorithm-page");
     this.headerCatalogLink = document.getElementById("header-catalog-link");
+    this.headerRoadmapLink = document.getElementById("header-roadmap-link");
+    this.roadmapPage = new RoadmapPage({ roadmap, algorithms: getAlgorithms(), onSelect: id => this.navigate(id) });
     this.renderAlgorithmNavigation();
     this.bindEvents();
   }
@@ -46,35 +50,52 @@ export class VisualizerApp {
   }
 
   route() {
-    const requested = new URLSearchParams(window.location.search).get("algorithm");
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("algorithm");
     const exists = getAlgorithms().some(algorithm => algorithm.id === requested);
     if (exists) this.showAlgorithm(requested);
+    else if (params.get("page") === "roadmap") this.showRoadmap();
     else this.showCatalog();
   }
 
-  navigate(id) {
+  // id — алгоритм; без id открывается страница page ("roadmap") или каталог.
+  navigate(id, page = null) {
     const url = new URL(window.location.href);
+    url.searchParams.delete("algorithm");
+    url.searchParams.delete("page");
     if (id) url.searchParams.set("algorithm", id);
-    else url.searchParams.delete("algorithm");
+    else if (page) url.searchParams.set("page", page);
     if (url.href !== window.location.href) history.pushState(null, "", url);
     this.route();
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  showCatalog() {
+  showStaticPage(page, title) {
     this.closeAlgorithm();
     document.documentElement.style.removeProperty("--accent");
     document.documentElement.style.removeProperty("--accent-soft");
-    document.title = "Visualgo — библиотека алгоритмов";
+    document.title = title;
     this.algorithmPage.hidden = true;
-    this.headerCatalogLink.hidden = true;
-    this.catalogPage.show();
+    this.headerCatalogLink.hidden = page === this.catalogPage;
+    this.headerRoadmapLink.hidden = page === this.roadmapPage;
+    [this.catalogPage, this.roadmapPage].forEach(item => (item === page ? item.show() : item.hide()));
+  }
+
+  showCatalog() {
+    this.showStaticPage(this.catalogPage, "Visualgo — библиотека алгоритмов");
+  }
+
+  showRoadmap() {
+    this.showStaticPage(this.roadmapPage, "Роадмап — Visualgo");
+    this.roadmapPage.updateProgress();
   }
 
   showAlgorithm(id) {
     this.catalogPage.hide();
+    this.roadmapPage.hide();
     this.algorithmPage.hidden = false;
     this.headerCatalogLink.hidden = false;
+    this.headerRoadmapLink.hidden = false;
     if (this.algorithm?.id !== id) this.selectAlgorithm(id);
   }
 
@@ -189,6 +210,11 @@ export class VisualizerApp {
     });
     document.querySelector(".brand").addEventListener("click", event => handleLink(event, null));
     this.headerCatalogLink.addEventListener("click", event => handleLink(event, null));
+    [this.headerRoadmapLink, document.getElementById("catalog-roadmap-link")].forEach(link => link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      this.navigate(null, "roadmap");
+    }));
   }
 
   updateNavigation() {

@@ -69,3 +69,9 @@
   .hld-legend { left: 18px; gap: 6px 11px; font-size: 7px; }
   .hld-click-hint { display: none !important; }
 }
+
+.hld-update-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%238b96a4' stroke-width='1.2'%3E%3Cpath d='M5 22l5-8 4-9 4 9 5 8'/%3E%3Cpath stroke-width='1.6' d='M22 3v6m-3-3h6'/%3E%3C/g%3E%3Cg fill='%238b96a4'%3E%3Ccircle cx='5' cy='22' r='2.6'/%3E%3Ccircle cx='23' cy='22' r='2.6'/%3E%3Ccircle cx='14' cy='5' r='2'/%3E%3C/g%3E%3C/svg%3E"); }
+.hld-key-changed { background: var(--orange); }
+.hld-node.changed .hld-below { fill: var(--orange) !important; font-weight: 600; }
+.hld-cell.changed .hld-cell-value { fill: var(--orange); font-weight: 600; }
+.hld-cell.changed.active .hld-cell-value { fill: #11161c; }

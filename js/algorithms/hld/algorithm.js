@@ -47,7 +47,7 @@ function decomposeSilently(n, children) {
 }
 
 export function createSteps(settings) {
-  const mode = settings.mode === "query" ? "query" : "decompose";
+  const mode = ["query", "update"].includes(settings.mode) ? settings.mode : "decompose";
   const treeKey = hldTrees[settings.tree] ? settings.tree : "classic";
   const tree = hldTrees[treeKey];
   const n = treeSize(tree);
@@ -151,6 +151,12 @@ export function createSteps(settings) {
 
   const startU = clampNode(settings.u, n, 0);
   const startV = clampNode(settings.v, n, n - 1);
+  const isUpdate = mode === "update";
+  const deltaNumber = Math.trunc(Number(settings.delta));
+  const delta = Number.isFinite(deltaNumber) ? deltaNumber : 0;
+  const signed = delta >= 0 ? `+${delta}` : `${delta}`;
+  const p = isUpdate ? "update" : "query";
+  const current = [...values];
   let a = startU;
   let b = startV;
   let res = -Infinity;
@@ -158,21 +164,40 @@ export function createSteps(settings) {
   const covered = new Set();
 
   const snapshot = (phase, text, code, extra = {}) => steps.push({
-    phase, text, code, mode, tree: treeKey, n, values,
-    ...info, parent, base, chains,
-    u: startU, v: startV, a, b, res,
+    phase, text, code, mode, tree: treeKey, n,
+    values: [...current],
+    ...info, parent, base: [...base], chains,
+    u: startU, v: startV, a, b, res, delta,
     requests: requests.map(item => ({ ...item })),
     covered: [...covered],
     activeRange: null, swapped: false, ...extra
   });
 
-  snapshot("query-init",
-    `Ищем максимум на пути ${startU} — ${startV}. Декомпозиция уже построена, над base стоит дерево отрезков. Поднимаем указатели a и b по цепочкам, пока они не окажутся в одной.`,
-    `queryPath(${startU}, ${startV})`);
+  snapshot(`${p}-init`,
+    isUpdate
+      ? `Прибавляем ${signed} ко всем вершинам на пути ${startU} — ${startV}. Путь разбивается на отрезки base, и к каждому применяем прибавление на отрезке в дереве отрезков с ленивыми операциями.`
+      : `Ищем максимум на пути ${startU} — ${startV}. Декомпозиция уже построена, над base стоит дерево отрезков. Поднимаем указатели a и b по цепочкам, пока они не окажутся в одной.`,
+    isUpdate ? `updatePath(${startU}, ${startV}, ${delta})` : `queryPath(${startU}, ${startV})`);
 
-  const coverRange = (l, r) => {
-    for (let v = 0; v < n; v += 1) if (pos[v] >= l && pos[v] <= r) covered.add(v);
+  // Обрабатывает отрезок base[l..r]: в запросе берёт максимум, в обновлении прибавляет delta.
+  const apply = (l, r) => {
+    for (let v = 0; v < n; v += 1) {
+      if (pos[v] < l || pos[v] > r) continue;
+      covered.add(v);
+      if (isUpdate) current[v] += delta;
+    }
+    if (isUpdate) {
+      for (let i = l; i <= r; i += 1) base[i] += delta;
+      return null;
+    }
+    const part = Math.max(...base.slice(l, r + 1));
+    res = Math.max(res, part);
+    return part;
   };
+  const pieceText = (l, r, part) => isUpdate
+    ? `Прибавляем ${signed} на отрезке base[${l}..${r}].`
+    : `Это отрезок base[${l}..${r}], максимум ${part}.`;
+  const pieceCode = (l, r) => isUpdate ? `seg.add(${l}, ${r}, ${delta})` : `res = max(res, seg.query(${l}, ${r})) = ${res}`;
 
   while (head[a] !== head[b]) {
     let swapped = false;
@@ -182,14 +207,12 @@ export function createSteps(settings) {
     }
     const l = pos[head[a]];
     const r = pos[a];
-    const part = Math.max(...base.slice(l, r + 1));
-    res = Math.max(res, part);
+    const part = apply(l, r);
     requests.push({ l, r, value: part, from: a, to: head[a] });
-    coverRange(l, r);
     const fromNode = a;
-    snapshot("query-jump",
-      `head[a] ≠ head[b] — указатели в разных цепочках. ${swapped ? "Голова цепочки b глубже, поэтому меняем указатели местами. " : ""}Поднимаем a = ${fromNode}: голова её цепочки (${head[fromNode]}) не выше головы цепочки b. Берём кусок ${head[fromNode] === fromNode ? `из одной вершины ${fromNode}` : `от ${head[fromNode]} до ${fromNode}`}: это отрезок base[${l}..${r}], максимум ${part}. ${parent[head[fromNode]] === -1 ? "" : `Прыгаем в родителя головы: a = ${parent[head[fromNode]]}.`}`,
-      `res = max(res, seg.query(${l}, ${r})) = ${res}`,
+    snapshot(`${p}-jump`,
+      `head[a] ≠ head[b] — указатели в разных цепочках. ${swapped ? "Голова цепочки b глубже, поэтому меняем указатели местами. " : ""}Поднимаем a = ${fromNode}: голова её цепочки (${head[fromNode]}) не выше головы цепочки b. Берём кусок ${head[fromNode] === fromNode ? `из одной вершины ${fromNode}` : `от ${head[fromNode]} до ${fromNode}`}. ${pieceText(l, r, part)} ${parent[head[fromNode]] === -1 ? "" : `Прыгаем в родителя головы: a = ${parent[head[fromNode]]}.`}`,
+      pieceCode(l, r),
       { activeRange: [l, r], swapped, a: fromNode, jumpTo: parent[head[fromNode]] });
     a = parent[head[a]];
   }
@@ -197,17 +220,23 @@ export function createSteps(settings) {
   if (depth[a] > depth[b]) [a, b] = [b, a];
   const l = pos[a];
   const r = pos[b];
-  const part = Math.max(...base.slice(l, r + 1));
-  res = Math.max(res, part);
+  const part = apply(l, r);
   requests.push({ l, r, value: part, from: b, to: a });
-  coverRange(l, r);
-  snapshot("query-same",
-    `Теперь a = ${a} и b = ${b} в одной цепочке. ${a === b ? `Это одна вершина: отрезок base[${l}..${r}].` : `Вершина ${a} выше, значит участок пути — base[${l}..${r}].`} Максимум на нём ${part}.`,
-    `res = max(res, seg.query(${l}, ${r})) = ${res}`,
+  snapshot(`${p}-same`,
+    `Теперь a = ${a} и b = ${b} в одной цепочке. ${a === b ? "Это одна вершина." : `Вершина ${a} выше, участок пути идёт от неё до ${b}.`} ${pieceText(l, r, part)}`,
+    pieceCode(l, r),
     { activeRange: [l, r] });
 
+  const pieces = `${requests.length} ${plural(requests.length, "отрезок", "отрезка", "отрезков")} base`;
+  if (isUpdate) {
+    snapshot("update-done",
+      `Готово: все ${covered.size} ${plural(covered.size, "вершина", "вершины", "вершин")} пути ${startU} — ${startV} получили ${signed}. Путь разбился на ${pieces}, каждое прибавление на отрезке стоит O(log n), всего O(log² n).`,
+      `updatePath(${startU}, ${startV}, ${delta})`,
+      { result: delta });
+    return steps;
+  }
   snapshot("query-done",
-    `Максимум на пути ${startU} — ${startV} равен ${res}. Путь разбился на ${requests.length} ${plural(requests.length, "отрезок", "отрезка", "отрезков")} base, поэтому понадобилось ${requests.length} ${requestsWord(requests.length)} к дереву отрезков — O(log² n) в худшем случае.`,
+    `Максимум на пути ${startU} — ${startV} равен ${res}. Путь разбился на ${pieces}, поэтому понадобилось ${requests.length} ${requestsWord(requests.length)} к дереву отрезков — O(log² n) в худшем случае.`,
     `return ${res}`,
     { result: res });
   return steps;

@@ -3,25 +3,28 @@ import { formatValue } from "./algorithm.js";
 const chainText = chain => chain.join(" → ");
 
 export function getStatePanels(step) {
-  if (step.mode === "query") {
+  if (step.mode !== "decompose") {
+    const isUpdate = step.mode === "update";
     return [
       {
         label: "УКАЗАТЕЛИ",
-        meta: step.result !== undefined ? "готово" : `res = ${formatValue(step.res)}`,
+        meta: step.result !== undefined ? "готово" : isUpdate ? `d = ${step.delta}` : `res = ${formatValue(step.res)}`,
         variant: "hld-vars",
         items: [
           { value: `a = ${step.a}`, title: `head[a] = ${step.head[step.a]}, глубина головы ${step.depth[step.head[step.a]]}` },
           { value: `b = ${step.b}`, title: `head[b] = ${step.head[step.b]}, глубина головы ${step.depth[step.head[step.b]]}` },
           { value: `head[a] = ${step.head[step.a]}`, title: "Голова цепочки a" },
           { value: `head[b] = ${step.head[step.b]}`, title: "Голова цепочки b" },
-          { value: `res = ${formatValue(step.res)}`, title: "Текущий ответ" }
+          isUpdate
+            ? { value: `d = ${step.delta}`, title: "Сколько прибавляем" }
+            : { value: `res = ${formatValue(step.res)}`, title: "Текущий ответ" }
         ]
       },
       {
-        label: "ОТРЕЗКИ BASE",
+        label: isUpdate ? "ОБНОВЛЁННЫЕ ОТРЕЗКИ" : "ОТРЕЗКИ BASE",
         meta: `${step.requests.length} шт.`,
         variant: "hld-vars",
-        items: step.requests.map(item => ({ value: `[${item.l}..${item.r}] → ${item.value}`, title: `Участок пути ${item.to} … ${item.from}` })),
+        items: step.requests.map(item => ({ value: isUpdate ? `[${item.l}..${item.r}] ${step.delta >= 0 ? "+=" : "−="} ${Math.abs(step.delta)}` : `[${item.l}..${item.r}] → ${item.value}`, title: `Участок пути ${item.to} … ${item.from}` })),
         emptyText: "Запросов ещё не было"
       }
     ];

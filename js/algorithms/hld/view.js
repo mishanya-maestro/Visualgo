@@ -55,7 +55,7 @@ export function createView({ container, onSettingChange }) {
 
   svg.addEventListener("click", event => {
     const node = event.target.closest("[data-node]");
-    if (!node || currentMode !== "query") return;
+    if (!node || currentMode === "decompose") return;
     onSettingChange(nextKey, node.dataset.node);
     nextKey = nextKey === "u" ? "v" : "u";
   });
@@ -80,7 +80,12 @@ export function createView({ container, onSettingChange }) {
       step.chains.forEach((chain, index) => chain.forEach(v => (chainOf[v] = index)));
       const color = v => (chainOf[v] >= 0 ? CHAIN_COLORS[chainOf[v] % CHAIN_COLORS.length] : null);
 
-      if (step.mode === "query") {
+      const signed = step.delta >= 0 ? `+${step.delta}` : `${step.delta}`;
+      if (step.mode === "update") {
+        modeLabel.textContent = `ПРИБАВИТЬ ${signed} НА ПУТИ ${step.u} — ${step.v}`;
+        result.innerHTML = step.result !== undefined ? `ПУТЬ <strong>${signed}</strong>` : "";
+        legend.innerHTML = '<span><i class="hld-key-a"></i>Указатель a</span><span><i class="hld-key-b"></i>Указатель b</span><span><i class="hld-key-changed"></i>Значение изменено</span><span class="hld-click-hint">Клик по вершине — выбрать u, затем v</span>';
+      } else if (step.mode === "query") {
         modeLabel.textContent = `МАКСИМУМ НА ПУТИ ${step.u} — ${step.v}`;
         result.innerHTML = step.res === -Infinity ? "" : `${step.result !== undefined ? "ОТВЕТ" : "RES"} <strong>${formatValue(step.res)}</strong>`;
         legend.innerHTML = '<span><i class="hld-key-a"></i>Указатель a</span><span><i class="hld-key-b"></i>Указатель b</span><span><i class="hld-key-covered"></i>Учтено в ответе</span><span class="hld-click-hint">Клик по вершине — выбрать u, затем v</span>';
@@ -105,7 +110,7 @@ export function createView({ container, onSettingChange }) {
         const classes = ["hld-edge"];
         if (isHeavy) classes.push("heavy");
         else if (heavyKnown) classes.push("light");
-        if (step.mode === "query" && covered.has(v) && covered.has(parent) && step.head[v] !== v) classes.push("covered");
+        if (step.mode !== "decompose" && covered.has(v) && covered.has(parent) && step.head[v] !== v) classes.push("covered");
         if (inActive(v) && inActive(parent)) classes.push("active");
         const line = svgElement("line", { class: classes.join(" "), x1: px(parent), y1: py(parent), x2: px(v), y2: py(v) });
         if (isHeavy && color(v) && step.head[v] !== null) line.style.stroke = color(v);
@@ -120,6 +125,7 @@ export function createView({ container, onSettingChange }) {
           if (step.size[v] !== null) classes.push("sized");
         } else {
           if (covered.has(v)) classes.push("covered");
+          if (step.values[v] !== tree.values[v]) classes.push("changed");
           if (inActive(v)) classes.push("active");
           if (v === step.a) classes.push("pointer-a");
           if (v === step.b) classes.push("pointer-b");
@@ -133,12 +139,12 @@ export function createView({ container, onSettingChange }) {
           circle,
           svgElement("text", { class: "hld-id", y: 4 }, v)
         );
-        const below = step.mode === "query"
+        const below = step.mode !== "decompose"
           ? `${step.values[v]}`
           : step.size[v] !== null ? `sz ${step.size[v]}` : "";
         if (below) group.appendChild(svgElement("text", { class: "hld-below", y: RADIUS + 12 }, below));
         if (step.pos[v] !== null) group.appendChild(svgElement("text", { class: "hld-pos", x: RADIUS + 2, y: -RADIUS + 2 }, `#${step.pos[v]}`));
-        if (step.mode === "query" && (v === step.a || v === step.b)) {
+        if (step.mode !== "decompose" && (v === step.a || v === step.b)) {
           const labels = [v === step.a ? "a" : "", v === step.b ? "b" : ""].filter(Boolean).join("=");
           group.appendChild(svgElement("text", { class: "hld-pointer", x: -RADIUS - 3, y: -RADIUS + 2 }, labels));
         }
@@ -159,6 +165,7 @@ export function createView({ container, onSettingChange }) {
         if (usedPositions.has(i)) classes.push("used");
         if (active && i >= active[0] && i <= active[1]) classes.push("active");
         if (step.mode === "decompose" && v !== null && v === step.current) classes.push("current");
+        if (v !== null && step.mode === "update" && step.base[i] !== tree.values[v]) classes.push("changed");
         const cell = svgElement("g", { class: classes.join(" "), transform: `translate(${arrayOffset + i * CELL + CELL / 2}, ${arrayY})` });
         if (v !== null) cell.style.setProperty("--chain", color(v));
         cell.append(

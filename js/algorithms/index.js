@@ -8,6 +8,9 @@ import { twoPointersAlgorithm } from "./two-pointers/index.js";
 import { euclidAlgorithm } from "./euclid/index.js";
 import { dijkstraAlgorithm } from "./dijkstra/index.js";
 import { hldAlgorithm } from "./hld/index.js";
+import { trieAlgorithm } from "./trie/index.js";
+import { dsuAlgorithm } from "./dsu/index.js";
+import { sparseTableAlgorithm } from "./sparse-table/index.js";
 
 export const algorithms = [
   dfsAlgorithm,
@@ -19,5 +22,8 @@ export const algorithms = [
   twoPointersAlgorithm,
   euclidAlgorithm,
   dijkstraAlgorithm,
-  hldAlgorithm
+  hldAlgorithm,
+  trieAlgorithm,
+  dsuAlgorithm,
+  sparseTableAlgorithm
 ];

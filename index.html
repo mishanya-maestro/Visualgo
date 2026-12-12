@@ -26,7 +26,10 @@
       <span>visu<span class="brand-dot">algo</span></span>
     </a>
     <div class="header-center"><span class="status-dot"></span> БИБЛИОТЕКА АЛГОРИТМОВ</div>
-    <a class="header-link" id="header-catalog-link" href="./">Все алгоритмы <span>↗</span></a>
+    <nav class="header-links" aria-label="Разделы сайта">
+      <a class="header-link" id="header-roadmap-link" href="?page=roadmap">Роадмап <span>↗</span></a>
+      <a class="header-link" id="header-catalog-link" href="./">Все алгоритмы <span>↗</span></a>
+    </nav>
   </header>
 
   <main>
@@ -38,6 +41,7 @@
         </div>
         <p class="intro-copy">Выберите алгоритм, чтобы пройти его по шагам: визуализация, код с подсветкой строк и объяснение каждого действия.</p>
       </div>
+      <a class="catalog-roadmap-link" id="catalog-roadmap-link" href="?page=roadmap">Не знаете, с чего начать? Откройте роадмап <span aria-hidden="true">→</span></a>
       <label class="catalog-search">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <input type="search" id="catalog-search" placeholder="Поиск по названию, категории или описанию" aria-label="Поиск алгоритма" autocomplete="off">
@@ -45,6 +49,22 @@
       </label>
       <div class="catalog-groups" id="catalog-groups"></div>
       <div class="catalog-empty" id="catalog-empty" hidden>Ничего не найдено. Попробуйте другой запрос.</div>
+    </section>
+
+    <section class="roadmap-page" id="roadmap-page" aria-label="Роадмап изучения алгоритмов" hidden>
+      <div class="intro roadmap-intro">
+        <div>
+          <div class="eyebrow"><span>00</span><span>РОАДМАП</span></div>
+          <h1>С чего начать<br><span class="intro-subtitle">и куда идти дальше.</span></h1>
+        </div>
+        <p class="intro-copy">Этапы идут сверху вниз, алгоритмы внутри этапа — слева направо. Каждый следующий опирается на предыдущие. Отмечайте пройденные галочкой — прогресс сохранится в этом браузере.</p>
+      </div>
+      <div class="roadmap-progress">
+        <span>ПРОГРЕСС</span>
+        <div class="roadmap-progress-track"><div class="roadmap-progress-bar" id="roadmap-progress-bar"></div></div>
+        <span id="roadmap-progress-text">0 из 0</span>
+      </div>
+      <div class="roadmap-track" id="roadmap-track"></div>
     </section>
 
     <div class="algorithm-page" id="algorithm-page" hidden>
