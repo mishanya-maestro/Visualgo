@@ -418,3 +418,47 @@ a.roadmap-stop:hover, a.roadmap-stop:focus-visible { border-color: color-mix(in 
   .roadmap-stops { flex-direction: column; }
   .roadmap-stop { width: auto; min-height: 0; }
 }
+
+/* ---------- Чат с ИИ ---------- */
+.ai-toggle { position: fixed; right: 24px; bottom: 24px; z-index: 10; display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 19px; border: 0; border-radius: 23px; background: var(--accent); color: #11170a; font-size: 12px; font-weight: 700; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); transition: transform .2s; }
+.ai-toggle:hover { transform: translateY(-2px); }
+.ai-panel { position: fixed; right: 24px; bottom: 24px; z-index: 10; display: flex; flex-direction: column; width: 380px; height: min(560px, calc(100vh - 48px)); height: min(560px, calc(100dvh - 48px)); background: var(--panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); overflow: hidden; }
+.ai-header { display: flex; align-items: center; gap: 8px; padding: 14px 12px 14px 18px; border-bottom: 1px solid var(--border); }
+.ai-header > div { flex: 1; min-width: 0; }
+.ai-header small { color: var(--accent); font: 9px var(--mono); letter-spacing: 1.2px; }
+.ai-header h2 { margin: 5px 0 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ai-clear, .ai-close { height: 32px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 11px; }
+.ai-close { width: 32px; font-size: 20px; line-height: 1; }
+.ai-clear:hover, .ai-close:hover { background: var(--panel-soft); color: var(--text); }
+.ai-messages { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 18px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #34404c transparent; }
+.ai-welcome { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.ai-welcome p { margin: 0 0 8px; color: #929ba7; font-size: 12px; line-height: 1.7; }
+.ai-suggestion { padding: 9px 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel-soft); font-size: 12px; text-align: left; transition: border-color .2s; }
+.ai-suggestion:hover { border-color: var(--accent); }
+.ai-message { flex: 0 0 auto; max-width: 88%; padding: 10px 13px; border-radius: 11px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-message.user { align-self: flex-end; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.ai-message.assistant { align-self: flex-start; background: var(--panel-soft); border: 1px solid var(--border); }
+.ai-message.notice { align-self: flex-start; padding-left: 0; color: var(--orange); font-size: 12px; }
+.ai-message p { margin: 0; }
+.ai-message p + pre, .ai-message pre + p { margin-top: 8px; }
+.ai-message pre { margin: 0; padding: 10px; border-radius: 7px; background: var(--bg); font: 11px/1.6 var(--mono); overflow-x: auto; white-space: pre; }
+.ai-message code { padding: 1px 5px; border-radius: 4px; background: var(--bg); font: 12px var(--mono); }
+.ai-typing { display: flex; gap: 5px; padding: 15px 14px; }
+.ai-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: ai-typing 1s infinite alternate; }
+.ai-typing i:nth-child(2) { animation-delay: .2s; }
+.ai-typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes ai-typing { from { opacity: .25; } to { opacity: 1; } }
+.ai-form { display: flex; align-items: flex-end; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
+.ai-form textarea { flex: 1; min-width: 0; min-height: 40px; max-height: 120px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; outline: 0; background: #0f1319; color: var(--text); font: 13px/1.5 var(--sans); resize: none; scrollbar-width: none; }
+.ai-form textarea:focus { border-color: color-mix(in srgb, var(--accent) 50%, #242b35); }
+.ai-send { flex: 0 0 auto; width: 40px; height: 40px; border: 0; border-radius: 9px; background: var(--accent); color: #11170a; font-size: 16px; font-weight: 700; }
+.ai-send:disabled { background: #232a34; color: var(--dim); cursor: default; }
+
+@media (max-width: 720px) {
+  .ai-toggle { right: 14px; bottom: 14px; }
+  .ai-panel { right: 8px; left: 8px; bottom: 8px; width: auto; height: min(560px, calc(100vh - 16px)); height: min(560px, calc(100dvh - 16px)); }
+  .ai-form textarea { font-size: 16px; }
+}
+
+/* ---------- Заставка алгоритма ---------- */
+.algorithm-intro { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100%; background: var(--bg); }

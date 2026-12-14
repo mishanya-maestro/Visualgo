@@ -170,6 +170,19 @@
   </main>
 
   <footer><span>visualgo</span><span>Алгоритмы становятся понятнее, когда их видно.</span><span>MODULAR · INTERACTIVE · EXTENSIBLE</span></footer>
+  <button class="ai-toggle" id="ai-toggle" type="button" hidden><span aria-hidden="true">✦</span> Спросить ИИ</button>
+  <section class="ai-panel" id="ai-panel" role="dialog" aria-labelledby="ai-title" hidden>
+    <header class="ai-header">
+      <div><small>СПРОСИТЬ ИИ · <span id="ai-step"></span></small><h2 id="ai-title"></h2></div>
+      <button class="ai-clear" id="ai-clear" type="button" hidden>Очистить</button>
+      <button class="ai-close" id="ai-close" type="button" aria-label="Закрыть">×</button>
+    </header>
+    <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
+    <form class="ai-form" id="ai-form">
+      <textarea id="ai-input" rows="1" maxlength="2000" placeholder="Ваш вопрос…" aria-label="Вопрос об алгоритме"></textarea>
+      <button class="ai-send" id="ai-send" type="submit" aria-label="Отправить">↑</button>
+    </form>
+  </section>
   <div class="toast" id="toast" role="status">Код скопирован</div>
   <script type="module" src="js/main.js"></script>
 </body>

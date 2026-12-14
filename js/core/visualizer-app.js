@@ -6,6 +6,8 @@ import { formatElapsed } from "./format.js";
 import { CatalogPage } from "./catalog-page.js";
 import { RoadmapPage } from "./roadmap-page.js";
 import { roadmap } from "../algorithms/roadmap.js";
+import { AiChat } from "./ai-chat.js";
+import { AlgorithmIntro } from "./algorithm-intro.js";
 
 const languageNames = { javascript: "JavaScript", python: "Python", cpp: "C++" };
 
@@ -26,6 +28,8 @@ export class VisualizerApp {
     this.headerCatalogLink = document.getElementById("header-catalog-link");
     this.headerRoadmapLink = document.getElementById("header-roadmap-link");
     this.roadmapPage = new RoadmapPage({ roadmap, algorithms: getAlgorithms(), onSelect: id => this.navigate(id) });
+    this.aiChat = new AiChat({ getContext: () => this.getAiContext() });
+    this.intro = new AlgorithmIntro();
     this.renderAlgorithmNavigation();
     this.bindEvents();
   }
@@ -76,6 +80,8 @@ export class VisualizerApp {
     document.documentElement.style.removeProperty("--accent-soft");
     document.title = title;
     this.algorithmPage.hidden = true;
+    this.aiChat.hide();
+    this.intro.stop();
     this.headerCatalogLink.hidden = page === this.catalogPage;
     this.headerRoadmapLink.hidden = page === this.roadmapPage;
     [this.catalogPage, this.roadmapPage].forEach(item => (item === page ? item.show() : item.hide()));
@@ -96,7 +102,9 @@ export class VisualizerApp {
     this.algorithmPage.hidden = false;
     this.headerCatalogLink.hidden = false;
     this.headerRoadmapLink.hidden = false;
-    if (this.algorithm?.id !== id) this.selectAlgorithm(id);
+    if (this.algorithm?.id === id) return;
+    this.selectAlgorithm(id);
+    this.intro.play({ label: this.algorithm.shortName, name: this.algorithm.name, accent: this.algorithm.accent });
   }
 
   closeAlgorithm() {
@@ -122,7 +130,32 @@ export class VisualizerApp {
       onSettingChange: (key, value) => this.changeSetting(key, value)
     });
     this.updateNavigation();
+    this.aiChat.setAlgorithm(this.algorithm);
     this.loadSteps();
+  }
+
+  // Что ИИ знает об экране в момент вопроса.
+  getAiContext() {
+    const { algorithm, engine, settings, language } = this;
+    const step = engine.currentStep;
+    const panels = algorithm.getStatePanels(step, { ...settings });
+    return {
+      name: algorithm.name,
+      description: algorithm.intro.description,
+      time: algorithm.complexity.time,
+      memory: algorithm.complexity.memory,
+      settings: { ...settings },
+      stepIndex: engine.index,
+      stepTotal: engine.steps.length - 1,
+      stepText: step.text,
+      stepCode: step.code,
+      state: panels.map(panel => {
+        const items = (panel.items || []).map(item => (typeof item === "object" ? item.value : item));
+        return `${panel.label}: ${items.join(", ") || panel.emptyText || "пусто"}`;
+      }).join("; "),
+      language: languageNames[language] || language,
+      source: algorithm.sources[language].lines.join("\n")
+    };
   }
 
   getDefaultSettings() {
@@ -293,6 +326,7 @@ export class VisualizerApp {
     this.codeRenderer.render(this.algorithm.sources[this.language], this.language, step.phase);
     this.renderStatePanels(this.algorithm.getStatePanels(step, { ...this.settings }));
     this.elements.stepCurrent.textContent = engine.index;
+    this.aiChat.setStep(engine.index, engine.steps.length - 1);
     this.elements.actionKicker.textContent = phase.kicker;
     this.elements.actionText.textContent = step.text;
     this.elements.actionCode.textContent = step.code;
